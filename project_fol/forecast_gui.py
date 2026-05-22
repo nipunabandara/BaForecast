@@ -5,6 +5,7 @@ from prophet import Prophet
 from sklearn.metrics import mean_absolute_error, mean_squared_error
 import plotly.graph_objects as go
 import plotly.express as px
+import os
 
 st.set_page_config(page_title="Walmart Sales Forecast", layout="wide")
 
@@ -13,7 +14,9 @@ st.title("📊 Walmart Sales Forecasting Dashboard")
 # Load data
 @st.cache_data
 def load_data():
-    df = pd.read_csv("NoteBook/Walmart.csv")
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    csv_path = os.path.join(script_dir, "NoteBook", "Walmart.csv")
+    df = pd.read_csv(csv_path)
     df['Date'] = pd.to_datetime(df['Date'], format='%d-%m-%Y')
     return df
 
